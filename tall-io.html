@@ -18,7 +18,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;display:block}
 <iframe id="game" title="Tall IO" allow="autoplay; fullscreen; gamepad"></iframe>
 <div id="status" role="status">Lade Tall IO …</div>
 <script>
-const BASE = "https://raw.githubusercontent.com/AntonOG22/browser-games-2/8f1a43f89984624d7cd243272290329d86289e0f/tall-io/";
+const BASE = "https://raw.githubusercontent.com/AntonOG22/browser-games-2/48bfded3699fd452e9f367e0b3a1088f59830ad7/tall-io/";
 const frame = document.getElementById("game"), status = document.getElementById("status");
 
 // Läuft im Spielfenster, bevor irgendein Spielcode startet.
@@ -74,6 +74,8 @@ function shim(BASE, KEY) {
     ad: sdk({ requestAd: (type, cb = {}) => { cb.adStarted && cb.adStarted(); cb.adFinished && cb.adFinished(); return ok(); }, hasAdblock: () => Promise.resolve(false) }),
     game: sdk({}), banner: sdk({}), data: sdk({ getItem: k => store() && store().getItem(k), setItem: (k, v) => store() && store().setItem(k, v) }),
     user: sdk({ isUserAccountAvailable: false }) }) });
+  // Ladeanzeige von 55gms: nur Attrappe, die Teildateien sind schon zusammengefügt.
+  for (const n of ["GameLoader", "GameParts"]) window[n] = new Proxy({}, { get: () => () => {} });
   window.open = () => null;
   if (navigator.sendBeacon) navigator.sendBeacon = () => true;
 
