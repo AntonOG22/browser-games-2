@@ -18,7 +18,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;display:block}
 <iframe id="game" title="Blumgiracers" allow="autoplay; fullscreen; gamepad"></iframe>
 <div id="status" role="status">Lade Blumgiracers …</div>
 <script>
-const BASE = "https://raw.githubusercontent.com/AntonOG22/browser-games-2/35d97d84d825f98c2b5522262821dd0420c90e11/blumgiracers/";
+const BASE = "https://raw.githubusercontent.com/AntonOG22/browser-games-2/22f6f89ba4f711382c0d8d61034adc4b2118f35e/blumgiracers/";
 const frame = document.getElementById("game"), status = document.getElementById("status");
 
 // Läuft im Spielfenster, bevor irgendein Spielcode startet.
@@ -161,6 +161,8 @@ async function start() {
   const late = [];
   for (const s of doc.querySelectorAll("script[src]")) {
     const src = own(s.getAttribute("src"));
+    // Echte Werbe-SDKs weglassen, die Attrappe oben übernimmt.
+    if (/(poki-sdk|crazygames-sdk)[^\/]*\.js/i.test(src || "")) { s.remove(); continue; }
     if (!new URL(src, BASE).href.startsWith(BASE)) { s.remove(); continue; }  // Fremdserver nie laden
     s.removeAttribute("src");
     s.removeAttribute("crossorigin");
